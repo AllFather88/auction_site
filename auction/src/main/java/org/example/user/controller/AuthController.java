@@ -34,4 +34,8 @@ public class AuthController {
 	public Mono<AuthResponse> refresh(@Valid @RequestBody RefreshRequest request) {
 		return authService.refresh(request.refreshToken());
 	}
+	@PostMapping("/out")
+	public Mono<Void> out(@Valid @RequestBody RefreshRequest request) {
+		return authService.exit(request.refreshToken());
+	}
 }

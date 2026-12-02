@@ -186,8 +186,16 @@ export function renderNavbar(activePage = '') {
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
-      clearTokens();
-      window.location.href = '/index.html';
+        const refreshToken = getRefreshToken();
+        fetch('/api/auth/out', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ refreshToken })
+        }).then(()=>{
+            clearTokens();
+            window.location.href = '/index.html';
+        })
+
     });
   }
 }

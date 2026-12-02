@@ -74,7 +74,11 @@ public class AuthService {
 								})
 				);
 	}
-
+	public Mono<Void> exit(String refreshToken){
+		String key = "refresh:" + refreshToken;
+		return redisTemplate.delete(key)
+				.then();
+	}
 	private Mono<AuthResponse> generateTokensAndStoreRefresh(User user) {
 		String accessToken = jwtService.generateAccessToken(user);
 		String refreshToken = jwtService.generateRefreshToken(user);
@@ -95,4 +99,3 @@ public class AuthService {
 	}
 
 }
-// добавить голандский вариант аукциона

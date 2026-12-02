@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11120f">
+  <title>AURELIA — Аукцион редких предметов</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CURATED ONLINE AUCTIONS</div>
+        <h1>Вещи с историей.<br><em>Новые владельцы.</em></h1>
+        <p>Откройте для себя редкие предметы, участвуйте в прозрачных торгах и найдите то, что действительно заслуживает места в вашей коллекции.</p>
+        <a class="btn btn-primary btn-large" href="#catalog">Исследовать каталог <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Интерьер аукционной галереи">
+        <div class="hero-art-glow"></div>
+        <div class="hero-art-card">
+          <span class="art-kicker">AURELIA SELECTION</span>
+          <span class="art-number">№ 001</span>
+          <div class="art-object">A</div>
+          <div class="art-caption"><span>THE ART OF COLLECTING</span><span>EST. 2024</span></div>
+        </div>
+        <div class="hero-note"><span class="live-dot"></span> Торги проходят онлайн</div>
+      </div>
+    </section>
+
+    <section class="stats-strip container">
+      <div><strong id="statTotal">—</strong><span>лотов в каталоге</span></div>
+      <div><strong id="statActive">—</strong><span>торги идут сейчас</span></div>
+      <div><strong id="statPlanned">—</strong><span>скоро стартуют</span></div>
+      <div class="stats-note">Каждый предмет<br>заслуживает внимания.</div>
+    </section>
+
+    <section id="catalog" class="catalog-section container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div>
+          <h2>Каталог <em>лотов</em></h2>
+          <p>Выберите интересующий вас лот и следите за ходом торгов.</p>
+        </div>
+        <button id="refreshLotsBtn" class="btn btn-quiet" type="button"><span class="refresh-icon">↻</span> Обновить</button>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-tabs" role="group" aria-label="Фильтр по статусу">
+          <button class="filter-tab active" data-status="ALL" type="button">Все лоты</button>
+          <button class="filter-tab" data-status="ACTIVE" type="button">Идут торги</button>
+          <button class="filter-tab" data-status="PLANNED" type="button">Скоро</button>
+          <button class="filter-tab" data-status="ENDED" type="button">Завершены</button>
+          <button class="filter-tab" data-status="SOLD" type="button">Проданы</button>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск по каталогу..." autocomplete="off"></label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <select id="typeSelect" class="select" aria-label="Тип аукциона">
+              <option value="ALL">Все типы торгов</option>
+              <option value="ENGLISH">Английский аукцион</option>
+              <option value="DUTCH">Голландский аукцион</option>
+            </select>
+            <select id="sortSelect" class="select" aria-label="Сортировка">
+              <option value="ending">Сначала ближайшие</option>
+              <option value="price_asc">Сначала дешевле</option>
+              <option value="price_desc">Сначала дороже</option>
+              <option value="bids">По числу ставок</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="catalog-result-line"><span id="resultsLabel">Загружаем коллекцию…</span><span class="catalog-line"></span><span>ОБНОВЛЯЕТСЯ В РЕАЛЬНОМ ВРЕМЕНИ</span></div>
+      <section id="lotsGrid" class="lots-grid" aria-live="polite"></section>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="/index.html"><span class="brand-mark">A</span><span>AURELIA <i>AUCTION</i></span></a><span>© 2026 AURELIA AUCTION</span><span>Искусство находить особенное.</span></div></footer>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

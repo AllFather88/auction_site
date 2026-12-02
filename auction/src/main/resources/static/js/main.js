@@ -83,7 +83,7 @@ function renderLots() {
       const effectivePrice = getEffectiveLotPrice(lot);
       const priceLabel = isDutch && lot.status === 'ACTIVE' ? 'ТЕКУЩАЯ ЦЕНА ВЫКУПА' : 'ТЕКУЩАЯ ЦЕНА';
       const dutchHint = isDutch
-        ? `<div class="dutch-subhint">−${formatMoney(lot.priceDropStep)} / ${formatDropInterval(lot.dropIntervalSeconds)} · мин. ${formatMoney(lot.minPrice)}</div>`
+        ? `<div class="dutch-subhint">−${formatMoney(lot.priceDropStep)} / ${formatDropInterval(lot.dropIntervalSeconds)} · до ${formatMoney(lot.minPrice)}</div>`
         : '';
 
       return `<a href="/lot.html?id=${encodeURIComponent(lot.id)}" class="lot-card">

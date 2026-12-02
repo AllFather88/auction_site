@@ -11,7 +11,7 @@ import org.springframework.web.server.WebFilterChain;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
-@Component
+
 @RequiredArgsConstructor
 public class JwtAuthFilter implements WebFilter {
 
@@ -26,7 +26,6 @@ public class JwtAuthFilter implements WebFilter {
 		if (token == null) {
 			return chain.filter(exchange);
 		}
-
 		return Mono.fromCallable(() -> jwtService.validateAndGetAuthentication(token))
 				.subscribeOn(Schedulers.boundedElastic())
 				.flatMap(auth -> chain.filter(exchange)

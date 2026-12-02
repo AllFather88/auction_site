@@ -1,0 +1,49 @@
+
+spring:
+  application:
+    name: auction
+
+  config:
+    import: optional:file:.env[.properties]
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/auction_db}
+      auto-index-creation: true
+
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 500ms
+
+# filebase S3 Storage
+
+supabase:
+  endpoint: ${SUPABASE_ENDPOINT}
+  access-key: ${SUPABASE_ACCESS_KEY_ID}
+  secret-key: ${SUPABASE_SECRET_ACCESS_KEY}
+  bucket: ${SUPABASE_BUCKET}
+  public-base-url:  ${SUPABASE_PUBLIC_BASE_URL}
+
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.example.auction: DEBUG
+    reactor.core.publisher.BlockingSingleSubscriber: WARN
+    org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
+    org.springframework.data.redis.core.ReactiveRedisTemplate: DEBUG

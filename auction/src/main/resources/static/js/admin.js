@@ -63,6 +63,29 @@ setDefaultDates();
 syncDutchFieldsVisibility();
 
 let adminLots = [];
+async function getMaxBid(lotId) {
+    try {
+
+        const bids = await apiFetch(`/api/lots/${encodeURIComponent(lotId)}/bids`)
+            .catch(() => []);
+
+
+        if (!Array.isArray(bids) || bids.length === 0) {
+            return null;
+        }
+
+
+        const maxBid = bids.reduce((max, current) => {
+            return current.amount > max.amount ? current : max;
+        });
+        return maxBid;
+
+
+    } catch (e) {
+        console.error('Ошибка при получении ставок:', e);
+        return null;
+    }
+}
 
 async function loadAdminLots() {
   try {
@@ -81,7 +104,7 @@ function renderAdminTable() {
   }
 
   lotsTableBody.innerHTML = adminLots
-    .map(lot => {
+    .map( lot => {
       const thumb = lot.imageUrls && lot.imageUrls[0];
       const isDutch = lot.type === 'DUTCH';
       const canEdit = lot.status === 'PLANNED';
@@ -90,7 +113,7 @@ function renderAdminTable() {
       const canDelete = lot.status === 'PLANNED' || lot.status === 'CANCELLED';
       const isFinished = lot.status === 'SOLD' || lot.status === 'ENDED';
       const winnerLabel = lot.winnerDisplayName || (lot.currentWinnerId ? 'Участник' : '');
-      const winnerEmail = lot.winnerEmail || '';
+      const winnerEmail = lot.userDisplayName || '';
       const displayPrice = getEffectiveLotPrice(lot);
 
       const dutchMeta = isDutch
@@ -112,11 +135,7 @@ function renderAdminTable() {
                   <span class="type-badge inline type-badge-${escapeHtml(lot.type || 'ENGLISH')}">${lotTypeLabel(lot.type)}</span>
                   <span style="font-size:0.76rem; color:var(--dim);">Ставок: ${lot.bidCount ?? 0}</span>
                 </div>
-                ${
-                  isFinished && winnerLabel
-                    ? `<div style="font-size:0.76rem; color:var(--gold-light); margin-top:3px;">Победитель: ${escapeHtml(winnerLabel)}${winnerEmail ? ` (${escapeHtml(winnerEmail)})` : ''}</div>`
-                    : ''
-                }
+                
               </div>
             </div>
           </td>

@@ -176,7 +176,7 @@ function renderPage() {
   if (!currentLot) return;
 
   const lot = currentLot;
-  const bids = currentBids;
+  const bids = [...currentBids].sort((a, b) => b.amount - a.amount);
   const user = getCurrentUser();
   const images = lot.imageUrls || [];
   const isDutch = lot.type === 'DUTCH';
